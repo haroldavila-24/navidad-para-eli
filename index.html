@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#07172e">
+<title>Un pequeño universo para Eli ✨</title>
+<style>
+:root{--night:#061326;--blue:#0b2d50;--cyan:#9deaff;--gold:#ffe7a8;--white:#f4f7ff}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(ellipse at 50% 0%,#17436a 0%,#091d36 42%,#030b18 100%);color:var(--white);font-family:Georgia,'Times New Roman',serif;overflow-x:hidden}
+button{font:inherit}
+#stars{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.star{position:absolute;width:2px;height:2px;border-radius:50%;background:#fff;box-shadow:0 0 9px 2px #b8e9ff;animation:twinkle 3s infinite ease-in-out alternate}
+@keyframes twinkle{from{opacity:.25;transform:scale(.7)}to{opacity:1;transform:scale(1.35)}}
+header,main,footer{position:relative;z-index:1}
+header{min-height:100svh;display:grid;place-items:center;text-align:center;padding:36px 20px;position:relative;isolation:isolate}
+header:before{content:"";position:absolute;z-index:-1;left:-20%;right:-20%;bottom:-5px;height:35%;background:radial-gradient(ellipse at center,#1c7590aa 0%,#0a3659aa 38%,transparent 70%);filter:blur(18px)}
+.eyebrow{letter-spacing:.28em;text-transform:uppercase;font:11px Arial,sans-serif;color:#a9dff5}
+h1{font-size:clamp(2.5rem,8vw,5.8rem);font-weight:400;line-height:1.05;margin:20px auto;max-width:900px;text-shadow:0 0 28px #8adfff66}
+.subtitle{font-size:clamp(1rem,2.5vw,1.3rem);color:#d2e7f6;max-width:620px;line-height:1.7;margin:0 auto 28px}
+.pill,.action{border:1px solid #b9e9ff88;background:#0b2b49bb;color:white;border-radius:999px;padding:13px 20px;cursor:pointer;transition:.25s}
+.pill:hover,.action:hover{background:#1b5274;transform:translateY(-2px);box-shadow:0 0 24px #82dfff44}
+.scrollhint{position:absolute;bottom:25px;color:#9dc9df;font:11px Arial,sans-serif;letter-spacing:.18em}
+main{max-width:1050px;margin:auto;padding:20px 20px 90px}
+.intro{text-align:center;max-width:700px;margin:25px auto 65px;line-height:1.9;color:#d4e7f5}
+h2{font-size:clamp(2rem,5vw,3.2rem);font-weight:400;text-align:center;margin:0 0 12px}
+.section-note{text-align:center;color:#a9c9dd;margin:0 auto 30px;line-height:1.7}
+.world{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.island{min-height:230px;border:1px solid #9ddfff44;border-radius:22px;padding:25px;background:linear-gradient(145deg,#16476a99,#081a32dd);position:relative;overflow:hidden;cursor:pointer;text-align:left;color:white;transition:.3s}
+.island:hover{transform:translateY(-5px);border-color:#c2f1ff;box-shadow:0 12px 35px #0005,0 0 25px #6bdcff22}
+.island:after{content:"";position:absolute;width:180px;height:180px;border-radius:50%;right:-60px;bottom:-90px;background:#83e5ff22;filter:blur(5px)}
+.symbol{font-size:2.3rem;display:block;margin-bottom:18px;filter:drop-shadow(0 0 12px #9eeaff)}
+.island h3{font-size:1.55rem;font-weight:400;margin:0 0 9px}
+.island p{color:#c5dced;line-height:1.6;margin:0;max-width:360px}
+.panel{display:none;margin:18px 0 0;padding:26px;border-radius:20px;background:#06172beF;border:1px solid #9ddfff55;line-height:1.85;color:#e5f3ff;animation:appear .4s ease}
+.panel.open{display:block}
+@keyframes appear{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.panel h3{font-size:1.7rem;font-weight:400;margin-top:0;color:var(--gold)}
+.memory-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:16px}
+.memory{padding:16px;border-radius:14px;background:#14365399;border:1px solid #a4e7ff33}
+.characters{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:20px 0}
+.character{min-height:210px;border:1px dashed #a9dff577;border-radius:18px;display:grid;place-items:center;text-align:center;padding:18px;color:#c5e5f6;background:#0b274477}
+.character img{display:block;width:100%;max-width:340px;max-height:300px;object-fit:contain;border-radius:12px;margin:0 auto 12px}.character b{display:block;color:#ffe7a8;font-size:1.15rem}.character small{display:block;color:#9fc5dc;line-height:1.5}
+.character small{display:block;color:#9fc5dc;line-height:1.5}
+.letter{max-width:760px;margin:65px auto 0;padding:clamp(24px,5vw,48px);border:1px solid #f4d99a66;border-radius:22px;background:linear-gradient(145deg,#102c48ee,#08172bea);box-shadow:0 0 45px #6acfff14}
+.letter h2{color:var(--gold)}
+.letter p{line-height:2;color:#e7eff8;font-size:1.08rem}
+.signature{text-align:right;color:var(--gold);font-style:italic;font-size:1.2rem}
+footer{text-align:center;padding:30px 20px 55px;color:#8fb5cd;font-size:.9rem}
+.controls{position:fixed;right:16px;top:16px;z-index:5;display:flex;gap:8px}
+.controls button{border:1px solid #a9e5ff66;background:#071b30dd;color:#effaff;border-radius:30px;padding:10px 13px;cursor:pointer;backdrop-filter:blur(8px)}
+.modal{position:fixed;inset:0;background:#020916eF;z-index:10;display:none;place-items:center;padding:20px}
+.modal.show{display:grid}
+.modalbox{max-width:520px;text-align:center;padding:32px;border:1px solid #a9e5ff77;border-radius:22px;background:linear-gradient(145deg,#123858,#07172c);box-shadow:0 0 55px #75dfff33}
+.modalbox p{line-height:1.8;color:#d9edfa}
+@media(max-width:650px){.world{grid-template-columns:1fr}.memory-grid,.characters{grid-template-columns:1fr}.island{min-height:190px}main{padding-inline:15px}.controls{right:10px;top:10px}}
+
+.movie-section{margin:78px auto 0;max-width:850px}
+.movie-frame{border:1px solid #9ddfff66;border-radius:22px;padding:8px;background:linear-gradient(145deg,#16476a,#07172c);box-shadow:0 15px 45px #0007,0 0 35px #75dfff22;overflow:hidden}
+.movie-frame video{display:block;width:100%;aspect-ratio:16/9;object-fit:contain;background:#020914;border-radius:15px}
+.movie-caption{text-align:center;color:#c6e1f2;line-height:1.7;margin:16px auto 0}
+
+</style>
+</head>
+<body>
+<div id="stars"></div>
+<div class="controls">
+  <button id="musicBtn" aria-label="Activar música">♫ Música: apagada</button>
+  <button id="soundBtn" aria-label="Activar sonidos">✧ Sonido</button>
+</div>
+<header>
+  <div>
+    <div class="eyebrow">Una pequeña sorpresa hecha para ti</div>
+    <h1>Un universo<br>para Eli</h1>
+    <p class="subtitle">Hay distancias que no pueden impedir que alguien ilumine nuestros días. Esta noche quiero regalarte un lugar hecho de recuerdos, estrellas y todo el amor que siento por ti.</p>
+    <button class="pill" onclick="document.getElementById('explora').scrollIntoView({behavior:'smooth'})">Entrar a nuestro universo ✨</button>
+  </div>
+  <div class="scrollhint">DESLIZA PARA DESCUBRIR ↓</div>
+</header>
+<main>
+  <p class="intro">No tienes que seguir un camino ni descubrirlo todo en orden. Explora las pequeñas islas, toca las estrellas y abre cada rincón cuando quieras. Cada uno guarda un pedacito de lo que significas para mí.</p>
+  <section id="explora">
+    <h2>Nuestros pequeños mundos</h2>
+    <p class="section-note">Elige una isla para descubrir lo que guarda. ✦</p>
+    <div class="world">
+      <button class="island" onclick="togglePanel('smile')"><span class="symbol">✧</span><h3>Tu forma de iluminarme</h3><p>Hay detalles tuyos que quisiera guardar para siempre.</p></button>
+      <button class="island" onclick="togglePanel('days')"><span class="symbol">☾</span><h3>Nuestros días compartidos</h3><p>Juegos, películas, anime y conversaciones que nunca parecen terminar.</p></button>
+      <button class="island" onclick="togglePanel('distance')"><span class="symbol">♧</span><h3>Incluso desde lejos</h3><p>Las pequeñas maneras en que estás presente en mis días.</p></button>
+      <button class="island" onclick="togglePanel('future')"><span class="symbol">✦</span><h3>El lugar al que sueño llegar</h3><p>Un futuro que imagino contigo, sin pantallas de por medio.</p></button>
+    </div>
+    <div class="panel" id="smile"><h3>Hay algo en tu sonrisa…</h3><p>Me encanta tu personalidad, lo divertida que eres y esa complicidad tan nuestra. Me gusta verte sonreír, especialmente cuando entrecierras un poquito los ojos. Quizás no te das cuenta, pero en esos momentos te ves increíblemente linda y tierna. Me gusta escucharte, que me escuches y que podamos hablar durante horas sin sentir cómo pasa el tiempo.</p></div>
+    <div class="panel" id="days"><h3>Un mundo lleno de nuestros planes</h3><div class="memory-grid"><div class="memory">🎮 <b> nuestras aventuras</b><br>Sky, Brawl Stars y Minecraft: cualquier partida se vuelve especial si es contigo.</div><div class="memory">🎬 <b>Nuestros sábados</b><br>Películas y anime, una pequeña tradición que espero seguir compartiendo contigo.</div><div class="memory">🌙 <b>Videollamadas</b><br>Me encanta cuando estás a punto de quedarte dormida mientras hablamos.</div><div class="memory">💬 <b>Horas que vuelan</b><br>Nuestras charlas y ocurrencias hacen que hasta un día normal sea bonito.</div></div></div>
+    <div class="panel" id="distance"><h3>Estás en mis días, incluso desde lejos</h3><p>Me encanta despertar y encontrar tus mensajes. Me gusta que seas mi último pensamiento cuando estoy por dormir y que una canción de amor pueda hacerme pensar inmediatamente en ti. Aunque hoy no pueda abrazarte en persona, formas parte de mis días de una manera inmensa.</p></div>
+    <div class="panel" id="future"><h3>Mi lugar favorito será a tu lado</h3><p>Pienso mucho en nuestro primer encuentro y en ese día en que podamos compartir la vida sin despedirnos al terminar una videollamada. Puedo imaginarme viviendo en cualquier lugar del mundo, siempre y cuando sea contigo. Sueño con nuestras pequeñas rutinas, nuestras risas y todas las Navidades que todavía nos esperan.</p></div>
+  </section>
+
+
+  <section class="movie-section" id="pelicula">
+    <div class="eyebrow" style="text-align:center">Una pequeña película para nosotros</div>
+    <h2>Hasta que podamos abrazarnos</h2>
+    <p class="section-note">45 segundos de recuerdos, risas y ese abrazo que algún día podremos darnos.</p>
+    <div class="movie-frame">
+      <video controls playsinline preload="metadata">
+        <source src="video/eli-navidad.mp4" type="video/mp4">
+        Tu navegador no puede reproducir este video.
+      </video>
+    </div>
+    <p class="movie-caption">Hecho con amor, para recordarte que mi lugar favorito siempre será a tu lado. ❤️</p>
+  </section>
+
+  <section style="margin-top:75px">
+    <h2>Dos lucecitas en el mismo cielo</h2>
+    <p class="section-note">Aquí estarán nuestros dos personajes, juntos en este pequeño universo.</p>
+    <div class="characters">
+      <div class="character"><div><img src="images/harold.png" alt="Harold, uno de los protagonistas de esta historia"><b>Harold</b><small>Una lucecita viajando desde lejos.</small></div></div>
+      <div class="character"><div><img src="images/eli.png" alt="Eli, una de las protagonistas de esta historia"><b>Eli</b><small>La sonrisa que ilumina mis días.</small></div></div>
+    </div>
+    <p class="section-note">Estos son nuestros personajes, inspirados en nosotros mismos. Dos caminos que un día se encontrarán bajo el mismo cielo. ✨</p>
+  </section>
+
+  <section class="letter">
+    <div class="eyebrow" style="text-align:center">Un mensaje desde mi corazón</div>
+    <h2>Para ti, Eli ❤️</h2>
+    <p>Esta Navidad quisiera poder estar a tu lado, abrazarte y compartir contigo cada instante. Como todavía nos separan kilómetros, quise construirte este pequeño universo para que tengas un lugar al que volver cuando quieras recordar cuánto te amo.</p>
+    <p>Gracias por tu forma de ser, por hacerme reír, por escucharme y por todas esas horas que compartimos sin darnos cuenta del tiempo. Gracias por ser parte de mis mañanas y de mis noches, por cada partida, cada película, cada conversación y cada sonrisa que incluso a través de una pantalla consigue alegrarme el día.</p>
+    <p>No sé en qué lugar del mundo nos tocará construir nuestra historia, pero sí sé con quién quiero hacerlo. Mi ilusión es que llegue el día en que pueda mirarte, abrazarte y decirte todo esto sin una pantalla entre nosotros.</p>
+    <p>Esta Navidad no puedo entregarte un abrazo en persona, pero quiero que sientas todo el amor con el que hice este regalo. Ojalá sea una pequeña muestra de lo inmensamente especial que eres para mí.</p>
+    <p class="signature">Feliz Navidad, mi Eli.<br>Te quiero muchísimo. ❤️</p>
+  </section>
+</main>
+<footer>Hecho con cariño, desde mi pequeño rincón del mundo hasta el tuyo. ✨</footer>
+<div class="modal" id="modal" onclick="closeModal(event)"><div class="modalbox"><div style="font-size:2.5rem">✧</div><h2>Un deseo para nosotros</h2><p>Que algún día contemplemos este mismo cielo estando juntitos, que las llamadas se conviertan en abrazos y que nunca nos falten motivos para sonreír.</p><button class="pill" onclick="document.getElementById('modal').classList.remove('show')">Guardar este deseo ❤️</button></div></div>
+<script>
+const starField=document.getElementById('stars');
+for(let i=0;i<115;i++){let s=document.createElement('i');s.className='star';s.style.left=Math.random()*100+'%';s.style.top=Math.random()*100+'%';s.style.animationDelay=(Math.random()*4)+'s';s.style.opacity=.25+Math.random()*.7;starField.appendChild(s)}
+function togglePanel(id){document.querySelectorAll('.panel').forEach(p=>{if(p.id!==id)p.classList.remove('open')});let p=document.getElementById(id);p.classList.toggle('open');if(id==='future'&&p.classList.contains('open'))setTimeout(()=>document.getElementById('modal').classList.add('show'),700)}
+function closeModal(e){if(e.target.id==='modal')e.currentTarget.classList.remove('show')}
+let audioCtx=null,master=null,playing=false,notesTimer=null;
+function startMusic(){audioCtx=audioCtx||new (window.AudioContext||window.webkitAudioContext)();audioCtx.resume();master=audioCtx.createGain();master.gain.value=.12;master.connect(audioCtx.destination);playing=true;document.getElementById('musicBtn').textContent='♫ Música: encendida';playChord();notesTimer=setInterval(playChord,5200)}
+function playChord(){if(!audioCtx||!playing)return;const now=audioCtx.currentTime;const chords=[[261.63,329.63,392,493.88],[220,261.63,329.63,392],[174.61,220,261.63,349.23],[196,246.94,293.66,392]];const chord=chords[Math.floor(Date.now()/5200)%chords.length];chord.forEach((f,i)=>{let o=audioCtx.createOscillator(),g=audioCtx.createGain();o.type='sine';o.frequency.value=f;g.gain.setValueAtTime(.0001,now);g.gain.exponentialRampToValueAtTime(.12/(i+1),now+1.1);g.gain.exponentialRampToValueAtTime(.0001,now+4.7);o.connect(g);g.connect(master);o.start(now);o.stop(now+4.8)})}
+function stopMusic(){playing=false;clearInterval(notesTimer);if(master){master.gain.setTargetAtTime(.0001,audioCtx.currentTime,.15)}document.getElementById('musicBtn').textContent='♫ Música: apagada'}
+document.getElementById('musicBtn').addEventListener('click',()=>{if(playing)stopMusic();else startMusic()});
+document.getElementById('soundBtn').addEventListener('click',()=>{if(!audioCtx)audioCtx=new (window.AudioContext||window.webkitAudioContext)();audioCtx.resume();let o=audioCtx.createOscillator(),g=audioCtx.createGain();o.type='sine';o.frequency.setValueAtTime(660,audioCtx.currentTime);o.frequency.exponentialRampToValueAtTime(990,audioCtx.currentTime+.25);g.gain.setValueAtTime(.0001,audioCtx.currentTime);g.gain.exponentialRampToValueAtTime(.08,audioCtx.currentTime+.03);g.gain.exponentialRampToValueAtTime(.0001,audioCtx.currentTime+.65);o.connect(g);g.connect(audioCtx.destination);o.start();o.stop(audioCtx.currentTime+.7)});
+</script>
+</body>
+</html>
